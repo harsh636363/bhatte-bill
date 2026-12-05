@@ -30,13 +30,13 @@ const P0={name:'',desig:'सि. विस्तार सूपरवायझ�
 const FL=[['name','नाव (श्री)'],['desig','हुद्दा'],['code','कर्मचारी कोड नं.'],['grade','ग्रेड'],['branch','शाखा'],['bank','बँक / पत संस्था'],['acct','बँक खाते नं.'],['office','ऑफिसचे गाव'],['veh','नेहमीचे वाहन']];
 const R0='बोरवडे>भोपळवडी:60,भोपळवडी>मोहडे:30,मोहडे>कौलव:30,कौलव>पुंगाव:30,पुंगाव>बोरवडे:70,बोरवडे>मोहडे:60,मोहडे>भोपळवडी:30,भोपळवडी>पुंगाव:30,पुंगाव>घोटवडे:30,घोटवडे>मोहडे:30,मोहडे>बोरवडे:60,बोरवडे>पुंगाव:70,पुंगाव>कौलव:30,कौलव>मोहडे:30,मोहडे>घोटवडे:30,घोटवडे>पुंगाव:30,पुंगाव>भोपळवडी:30,भोपळवडी>बोरवडे:60,बोरवडे>कौलव:55,कौलव>राधानगरी:45,राधानगरी>राशिवडे बु:60,राशिवडे बु>भोपळवडी:30,बोरवडे>घोटवडे:55,घोटवडे>बोरवडे:55,बोरवडे>राशिवडे बु:60,राशिवडे बु>घोटवडे:30,बोरवडे>केळोशी बु:80,केळोशी बु>पुंगाव:45,पुंगाव>राशिवडे बु:20,राशिवडे बु>बोरवडे:60,बोरवडे>बेलवळे बु:30,बेलवळे बु>बोरवडे:30,बोरवडे>संकपाळवाडी:20,संकपाळवाडी>बोरवडे:20';
 const W0=['संस्था कामकाज','संस्था कामकाज करून ऑफिस परत','पुंगाव मार्ग फिरती कामकाज','दूध वाढ कार्यक्रम - गोठा भेट','दुय्यमप्रत तपासणी','विभागीय मिटिंग कामकाज'];
-let P,R,Wk,D=[],MR='',pe=0,OP=new Set(),now=new Date(),y=now.getFullYear(),m=now.getMonth(),step=0;
+let PS,P,R,Wk,D=[],MR='',pe=0,OP=new Set(),now=new Date(),y=now.getFullYear(),m=now.getMonth(),step=0;
 const key=()=>'b_'+y+'_'+m,cnt=()=>{const c=Array(9).fill(0);D.forEach(d=>{if(d.t||d.l.length)c[d.t]++});return c};
 function sv(){L.s(key(),{r:MR,d:D});L.s('b_lr',MR);const s=document.getElementById('sv');if(s){const t=new Date();s.textContent='✓ सेव्ह '+p2(t.getHours())+':'+p2(t.getMinutes())}}
 function loadMonth(){const n=new Date(y,m+1,0).getDate(),o=L.g(key(),null);D=o&&(Array.isArray(o)?o:o.d);MR=(o&&o.r)||L.g('b_lr','67.5');
 if(!D||D.length!==n){D=[];for(let i=1;i<=n;i++){const w=new Date(y,m,i).getDay();D.push({t:w==0?2:w==6?1:0,l:[]})}}
 OP=new Set();if(y==now.getFullYear()&&m==now.getMonth())OP.add(now.getDate()-1)}
-function init(){P=Object.assign({},P0,L.g('b_p',{}));R={};R0.split(',').forEach(x=>{const[a,b]=x.split(':');R[a]=+b});Object.assign(R,L.g('b_r',{}));Wk=L.g('b_w',[]);pe=P.name?0:1;loadMonth()}
+function init(){PS=Object.assign({pp:9,sc:72},L.g('b_ps',{}));P=Object.assign({},P0,L.g('b_p',{}));R={};R0.split(',').forEach(x=>{const[a,b]=x.split(':');R[a]=+b});Object.assign(R,L.g('b_r',{}));Wk=L.g('b_w',[]);pe=P.name?0:1;loadMonth()}
 init();try{navigator.storage.persist()}catch(x){}
 const vil=()=>{const s=new Set([P.office]);Object.keys(R).forEach(k=>k.split('>').forEach(v=>s.add(v)));return[...s]};
 function tot(){let t=0;D.forEach(d=>d.t==0&&d.l.forEach(g=>t+=+g.c||0));const days=cnt()[0],al=Math.floor(days*(+MR||0));return{t,days,al,g:t+al}}
@@ -57,7 +57,7 @@ function ret(i){OP.add(i);const l=D[i].l,p=l[l.length-1];if(!p)return;const k=p.
 function v1(){const c=cnt(),un=D.filter(d=>d.t==0&&!d.l.length).length;
 return`<datalist id=vl>${vil().map(v=>`<option value="${e(v)}">`).join('')}</datalist><datalist id=wl>${[...W0,...Wk].map(v=>`<option value="${e(v)}">`).join('')}</datalist>
 <div class=sum>${c.map((n,i)=>`<div><b>${n}</b>${T[i]}${i==0?' (नोंदीवरून)':''}</div>`).join('')}<div><b>${D.length}</b>एकूण दिवस</div>${un?`<div><b class=wr>${un}</b>नोंद बाकी</div>`:''}</div>
-<p class=note>दिवस उघडा → प्रकार निवडा. "फिरती" निवडल्यास फेऱ्या जोडा; फिरतीचे दिवस आपोआप मोजले जातात. रविवार/शनिवार आपोआप भरले आहेत.</p>`+
+<p class=note>दिवस उघडा → प्रकार निवडा. "फिरती" निवडल्यास फेऱ्या जोडा; फिरतीचे दिवस आपोआप मोजले जातात. रविवार/शनिवार आपोआप भरले आहेत. परत (return) फेऱ्या फक्त बिलात येतात; टूर डायरीत दिवसाची पहिली फेरी येते.</p>`+
 D.map((d,i)=>{const s=d.l.reduce((a,g)=>a+(+g.c||0),0),st=d.t?T[d.t]:(d.l.length?`${d.l.length} फेऱ्या · ₹${s}`:'⚠ नोंद बाकी');
 return`<details class=card ${OP.has(i)?'open':''} ontoggle="this.open?OP.add(${i}):OP.delete(${i})"><summary><b>${i+1}</b> ${WD[new Date(y,m,i+1).getDay()]} · ${st}</summary>
 <label>दिवसाचा प्रकार<select onchange="D[${i}].t=+this.value;OP.add(${i});sv();render()">${T.map((t,j)=>`<option value=${j} ${j==d.t?'selected':''}>${t}</option>`).join('')}</select></label>
@@ -66,6 +66,7 @@ function v2(){const t=tot(),miss=D.map((d,i)=>d.t==0&&!d.l.length?i+1:0).filter(
 return`<div class=card><div class=tot><span>फिरतीचे दिवस</span><span>${t.days}</span></div><div class=tot><span>एकूण प्रवास</span><span>₹ ${t.t}</span></div><div class=tot><span>भत्ता (${t.days} × ${e(MR)})</span><span>₹ ${t.al}</span></div><div class=tot><span>एकूण</span><span>₹ ${t.g}</span></div></div>
 ${miss.length?`<p class=wr>या तारखांची नोंद बाकी आहे (Excel मध्ये रिकामी ओळ येईल): ${miss.join(', ')}</p>`:''}
 <button class=btn onclick="gen(this)">⬇ Excel तयार करा (बिल + टूर डायरी)</button><p class=note>कधीही डाउनलोड करता येते; महिन्याची नोंद पूर्ण नसेल तर आतापर्यंतची नोंद येते. आयफोनवर "Files मध्ये सेव्ह करा" निवडा.</p>
+<div class=card><b>प्रिंट सेटिंग</b><div class=g2><label>कागद<select onchange="PS.pp=+this.value;L.s('b_ps',PS)">${[[9,'A4'],[8,'A3'],[5,'Legal']].map(([v,n])=>`<option value=${v} ${v==PS.pp?'selected':''}>${n}</option>`).join('')}</select></label><label>बिल स्केल % (कमी = लहान)<input inputmode=numeric value="${e(PS.sc)}" oninput="PS.sc=this.value;L.s('b_ps',PS)"></label></div><p class=note>बिल नेहमी २ पाने, टूर डायरी १ पान. अक्षरे लहान/मोठी वाटल्यास स्केल बदला (A4 साठी ७२ योग्य).</p></div>
 <div class=card><b>बॅकअप</b><p class=note>फोन बदलल्यास / ब्राउझर डेटा पुसल्यास नोंदी जाऊ नयेत म्हणून अधूनमधून बॅकअप घ्या.</p><button class="btn s" onclick="bk()">बॅकअप फाईल घ्या</button><label>बॅकअप परत आणा<input type=file accept=".json" onchange="rs(this)"></label></div>`}
 async function bk(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('b_'))o[k]=localStorage.getItem(k)}}catch(x){}await save(new Blob([JSON.stringify(o)],{type:'application/json'}),'Bhatta_backup.json')}
 function rs(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);Object.keys(o).forEach(k=>k.startsWith('b_')&&localStorage.setItem(k,o[k]));init();render()}catch(x){}})}
@@ -76,8 +77,8 @@ const BD={top:{style:'thin'},left:{style:'thin'},bottom:{style:'thin'},right:{st
 function put(ws,a,v,o={}){const[s,en]=a.split(':'),mt=x=>x.match(/([A-Z])(\d+)/),A=mt(s),B=en?mt(en):A;
 if(o.bd)for(let r=+A[2];r<=+B[2];r++)for(let c=cn(A[1]);c<=cn(B[1]);c++)ws.getCell(r,c).border=BD;
 if(en)ws.mergeCells(a);const c=ws.getCell(s);c.value=v;c.font={name:'Calibri',size:o.z||11,bold:!!o.b};c.alignment={horizontal:o.h||'center',vertical:o.va||'middle',wrapText:!!o.w,indent:o.i||0};if(o.n)c.numFmt=o.n}
-const mkws=(wb,name,ps)=>{const ws=wb.addWorksheet(name,{pageSetup:Object.assign({paperSize:9,orientation:'portrait',horizontalCentered:true,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.3,footer:.3}},ps)});return ws};
-function bill(wb){const ws=mkws(wb,'भत्ता बिल',{scale:72,fitToPage:false}),t0=tot(),mm=MN[m]+'  '+dn(y);
+const mkws=(wb,name,ps)=>{const ws=wb.addWorksheet(name,{pageSetup:Object.assign({paperSize:+PS.pp||9,orientation:'portrait',horizontalCentered:true,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.3,footer:.3}},ps)});return ws};
+function bill(wb){const ws=mkws(wb,'भत्ता बिल',{scale:+PS.sc||72,fitToPage:false}),t0=tot(),mm=MN[m]+'  '+dn(y);
 [11.1,8,9.1,6.7,9.1,7.3,9.3,23.9,9.1,7.1,4.9,7.3,5.1,13].forEach((w,i)=>ws.getColumn(i+1).width=w);
 put(ws,'A1:N3','कोल्हापूर जिल्हा सहकारी दुध उत्पादक संघ मर्यादित कोल्हापूर',{z:22,b:1});ws.getRow(4).height=22.5;
 put(ws,'C4:F4','शाखा: '+P.branch,{z:12,b:1});put(ws,'G4:J4','प्रवास भत्तेबील',{z:12,b:1});put(ws,'L4:N4','माहे:-  '+mm,{z:12,b:1});ws.getRow(6).height=16.5;
@@ -110,7 +111,7 @@ put(ws,'C5:I5','रिपोर्ट श्री.  '+P.name,{z:10,b:1,h:'left'
 put(ws,'C7:I7','विषय : माहे        '+MN[m]+'  '+dn(y)+'           ची टूर डायरी बाबत',{b:1,h:'left'});put(ws,'A8:I8','महाशय ,',{z:10,h:'left',i:1});
 put(ws,'B9:I9','वरील विषयास अनुसरून दि. '+ds(1)+'  ते  '+ds(n)+'  इ. अखेर ऑफिस कामकाजासाठी',{z:10,h:'left'});put(ws,'A10:I10','खालील प्रमाणे फिरती केली आहे .',{z:10,h:'left'});
 let r=11;const hd=()=>{['तारीख','निघालेली वेळ','ठिकाण','पोहोच वेळ','ठिकाण','वाहन प्रकार'].forEach((t,i)=>put(ws,'ABCDEF'[i]+r,t,{b:1,bd:1,w:1,z:10}));put(ws,`G${r}:I${r}`,'कामाचे स्वरूप',{b:1,bd:1});ws.getRow(r).height=29.25;r++};
-const it=[];D.forEach((d,i)=>{if(d.t==0&&d.l.length)d.l.forEach(g=>it.push([i,d,g]));else it.push([i,d,{}])});const rh=it.length>34?19:it.length>26?22:24.95;
+const it=D.map((d,i)=>[i,d,d.l[0]||{}]),rh=24.95;
 hd();it.forEach(([i,d,g],k)=>{if(k==20)hd();ws.getRow(r).height=rh;const s=SP[d.t],o={bd:1};
 put(ws,'A'+r,new Date(Date.UTC(y,m,i+1)),{bd:1,n:'dd/mm/yyyy'});
 if(d.t==0){put(ws,'B'+r,tm(g.ot),{bd:1,n:'h:mm'});put(ws,'C'+r,g.f||'',{bd:1,w:1,z:10});put(ws,'D'+r,tm(g.at),{bd:1,n:'h:mm'});put(ws,'E'+r,g.to||'',{bd:1,w:1,z:10});put(ws,'F'+r,g.v||(g.f?P.veh:''),{bd:1,z:8,w:1});put(ws,`G${r}:I${r}`,g.w||'',{bd:1,w:1,z:10})}
